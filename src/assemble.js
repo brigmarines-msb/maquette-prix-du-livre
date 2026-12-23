@@ -1,4 +1,4 @@
-// Assemble la maquette en un seul fichier : node src/assemble.js <sortie.html>
+// Assemble la maquette en un seul fichier : node src/assemble.js <sortie.html> <vignettes|lignes>
 // La page (src/page.html) reçoit les logos et les textes répétés, puis est incorporée dans la visionneuse (attribut srcdoc).
 const fs = require('fs');
 const path = require('path');
@@ -17,6 +17,7 @@ const rempl = {
   LOREM: lorem,
   PLUS: plus,
   LECTURE: lecture,
+  VARIANTE: process.argv[3] || 'vignettes',
   COPYRIGHT: '© 2025 \u2014 Création agence Deux Quatre' // texte du pied de page du site actuel, repris tel quel
 };
 for (const k in rempl) page = page.split('{{' + k + '}}').join(rempl[k]);

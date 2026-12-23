@@ -124,6 +124,19 @@ button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
 .plus{flex:0 0 24px;width:24px;height:24px}
 .plus line{stroke:currentColor;stroke-width:2}
 
+/* Variante sans fenêtre : un ouvrage par ligne, contenus en accordéons */
+.lignes{display:flex;flex-direction:column;color:var(--noir)}
+.ligne{display:flex;flex-direction:column;gap:24px;padding:40px 0;border-top:1px solid var(--bleu)}
+.ligne:last-child{padding-bottom:0}
+.ligne h4.titre-ouvrage{font:var(--intertitre)}
+.ligne .colonnes{gap:24px}
+.ligne .col-titre{flex:0 0 306px}
+.ligne .couverture{width:200px}
+.ligne .col-contenu{gap:32px}
+.ligne .signataires{display:flex;flex-direction:column;gap:12px}
+.ligne .signataires .nom{font:var(--corps-gras)}
+.ligne .accordeons{display:flex;flex-direction:column;gap:24px}
+
 /* Contenus publiés après la Rencontre : masqués tant que la page est dans l'état « avant » */
 .apres-seulement{display:none}
 .apres .apres-seulement{display:block}
@@ -231,7 +244,9 @@ details.bloc summary::-webkit-details-marker{display:none}
   .photos{gap:20px}
   .fiche{padding:20px}
   .fiche .panneau{padding:48px 32px 40px}
-  .col-titre{flex-basis:200px}
+  .col-titre, .ligne .col-titre{flex-basis:200px}
+  .ligne .couverture{width:180px}
+  .ligne{padding:32px 0}
   .couverture{width:180px}
   .auteurs{gap:24px}
 }
@@ -258,7 +273,8 @@ details.bloc summary::-webkit-details-marker{display:none}
   .fiche{padding:0}
   .fiche .panneau{min-height:100%;padding:56px 20px 40px}
   .colonnes{flex-direction:column;gap:32px}
-  .col-titre{position:static;flex:none}
+  .col-titre, .ligne .col-titre{position:static;flex:none}
+  .ligne .couverture{width:140px}
   .col-contenu{gap:32px;width:100%}
   .pied .contenu{padding-top:48px;gap:40px}
   .pied .haut{flex-direction:column;gap:40px}
@@ -549,7 +565,25 @@ var ouvrages = [
   { titre: 'Titre de l\'ouvrage', auteurs: 1 }
 ];
 function personnes(n, gabarit) { var s = ''; for (var i = 0; i < n; i++) s += gabarit; return s; }
-document.getElementById('laureats').innerHTML = ouvrages.map(function (o, i) {
+// Variante choisie à l'assemblage : « vignettes » (fiche en fenêtre) ou « lignes » (accordéons dans la page)
+var VARIANTE = 'vignettes';
+var zone = document.getElementById('laureats');
+if (VARIANTE === 'lignes') {
+  zone.className = 'lignes';
+  zone.innerHTML = ouvrages.map(function (o) {
+    return '<article class=&quot;ligne&quot;><h4 class=&quot;titre-ouvrage&quot;>' + o.titre + '</h4><div class=&quot;colonnes&quot;>' +
+      '<div class=&quot;col-titre&quot;><div class=&quot;visuel couverture&quot;>Couverture</div></div>' +
+      '<div class=&quot;col-contenu&quot;><div class=&quot;signataires&quot;>' +
+      personnes(o.auteurs, '<div><p class=&quot;nom&quot;>Prénom Nom</p><p>Titres et fonctions</p></div>') + '</div>' +
+      '<div class=&quot;accordeons&quot;>' +
+      '<details class=&quot;bloc&quot;><summary>Parcours ' + PLUS + '</summary><div class=&quot;depli&quot;>' +
+      personnes(o.auteurs, '<div class=&quot;qr&quot;><p class=&quot;question&quot;>Prénom Nom</p><p>' + LOREM + '</p></div>') + '</div></details>' +
+      '<details class=&quot;bloc&quot;><summary>Résumé de l\'ouvrage ' + PLUS + '</summary><div class=&quot;depli&quot;><p>' + LOREM + '</p></div></details>' +
+      '<details class=&quot;bloc&quot;><summary>Interview ' + PLUS + '</summary><div class=&quot;depli&quot;>' +
+      personnes(2, '<div class=&quot;qr&quot;><p class=&quot;question&quot;>Question</p><p>' + LOREM + '</p></div>') + '</div></details>' +
+      '</div></div></div></article>';
+  }).join('');
+} else zone.innerHTML = ouvrages.map(function (o, i) {
   return '<button type=&quot;button&quot; class=&quot;carte&quot; data-ouvrage=&quot;' + i + '&quot;><div class=&quot;visuel&quot;>Couverture</div>' +
     '<p class=&quot;titre&quot;>' + o.titre + '</p>' +
     personnes(o.auteurs, '<div class=&quot;personne&quot;><p class=&quot;nom&quot;>Prénom Nom</p><p class=&quot;fonction&quot;>Titres et fonctions</p></div>') +
@@ -570,8 +604,8 @@ function fermerFiche() {
   fiche.classList.remove('ouverte'); document.body.style.overflow = '';
   if (declencheur) declencheur.focus();
 }
-document.getElementById('laureats').addEventListener('click', function (e) {
-  var c = e.target.closest('.carte'); if (c) ouvrirFiche(Number(c.dataset.ouvrage), c);
+zone.addEventListener('click', function (e) {
+  var c = e.target.closest('button.carte'); if (c) ouvrirFiche(Number(c.dataset.ouvrage), c);
 });
 fiche.addEventListener('click', function (e) { if (e.target === fiche || e.target.closest('.fermer')) fermerFiche(); });
 
