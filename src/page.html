@@ -105,6 +105,8 @@ button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
 /* Contenus publiés après la Rencontre : masqués tant que la page est dans l'état « avant » */
 .apres-seulement{display:none}
 .apres .apres-seulement{display:block}
+.apres .avant-seulement{display:none}
+.dossier .visuel{aspect-ratio:3/2}
 
 /* Bandeau vidéo : bleu */
 .bandeau-video{background:var(--bleu);color:var(--blanc)}
@@ -308,7 +310,7 @@ details.bloc summary::-webkit-details-marker{display:none}
         <h2>Rencontre Prix du Livre 2026</h2>
         <p>{{LOREM}}</p>
       </div>
-      <div class="bloc-laureats">
+      <div class="bloc-laureats avant-seulement">
         <h3 class="sous-titre grand">Lauréats 2026</h3>
         <div class="grille" id="laureats"></div>
       </div>
@@ -358,6 +360,18 @@ details.bloc summary::-webkit-details-marker{display:none}
       <div class="fleches">
         <button type="button" class="pastille" id="prec" aria-label="Précédent"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10h-11M9.5 5l-5 5 5 5"/></svg></button>
         <button type="button" class="pastille" id="suiv" aria-label="Suivant"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10h11M10.5 5l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="section archive rencontres apres-seulement">
+    <div class="contenu">
+      <h2>Archive des Rencontres</h2>
+      <div class="grille">
+        <button type="button" class="carte dossier" id="dossier-2026">
+          <div class="visuel">Photo</div>
+          <p class="annee">2026</p>
+          <p class="titre">Rencontre Prix du Livre 2026</p>
+        </button>
       </div>
     </div>
   </section>
@@ -484,19 +498,24 @@ zone.addEventListener('click', function (e) {
 });
 fiche.addEventListener('click', function (e) { if (e.target === fiche || e.target.closest('.fermer')) fermerFiche(); });
 
-// Archive des lauréats 2019-2025 : filtre par année et pagination selon le format
-var cartes = [];
-for (var an = 2025; an >= 2019; an--) { cartes.push(an); cartes.push(an); }
+// Archive des lauréats : filtre par année et pagination selon le format.
+// Avant la Rencontre : 2019 à 2025. Après : les ouvrages 2026 rejoignent les vignettes.
+var anciens = [];
+for (var an = 2025; an >= 2019; an--) { anciens.push({ annee: an, auteurs: ['Prénom Nom'] }); anciens.push({ annee: an, auteurs: ['Prénom Nom'] }); }
+var recents = ouvrages.map(function (o) { return { annee: 2026, auteurs: o.auteurs, ouvrage: o }; });
+function apres() { return document.documentElement.classList.contains('apres'); }
 var filtre = 'toutes', pageCourante = 0;
 var grille = document.getElementById('grille'), prec = document.getElementById('prec'), suiv = document.getElementById('suiv');
 function parPage() { return window.innerWidth <= 750 ? 4 : window.innerWidth <= 1000 ? 6 : 8; }
 function rendre() {
-  var liste = cartes.filter(function (a) { return filtre === 'toutes' || String(a) === filtre; });
+  var cartes = apres() ? recents.concat(anciens) : anciens;
+  var liste = cartes.filter(function (c) { return filtre === 'toutes' || String(c.annee) === filtre; });
   var n = parPage(), pages = Math.max(1, Math.ceil(liste.length / n));
   if (pageCourante > pages - 1) pageCourante = pages - 1;
-  grille.innerHTML = liste.slice(pageCourante * n, pageCourante * n + n).map(function (a) {
-    return '<article class="carte"><div class="visuel">Couverture</div><p class="annee">' + a + '</p>' +
-      '<p class="nom">Prénom Nom</p><p class="fonction">Titres et fonctions</p></article>';
+  grille.innerHTML = liste.slice(pageCourante * n, pageCourante * n + n).map(function (c) {
+    return '<article class="carte">' + (c.ouvrage ? couverture(c.ouvrage, 'image-carte') : '<div class="visuel">Couverture</div>') +
+      '<p class="annee">' + c.annee + '</p>' +
+      personnes(c.auteurs, '<div class="personne"><p class="nom">{nom}</p><p class="fonction">Titres et fonctions</p></div>') + '</article>';
   }).join('');
   prec.disabled = pageCourante === 0;
   suiv.disabled = pageCourante >= pages - 1;
@@ -508,11 +527,22 @@ window.addEventListener('resize', function () { if (parPage() !== dernier) { der
 
 // Déroulant des années
 var dd = document.getElementById('filtre'), ddBtn = dd.querySelector('button'), ddListe = dd.querySelector('.liste');
-var options = [['toutes', 'Toutes les années']];
-for (var y = 2025; y >= 2019; y--) options.push([String(y), String(y)]);
-ddListe.innerHTML = options.map(function (o) {
-  return '<li role="option" data-valeur="' + o[0] + '" aria-selected="' + (o[0] === 'toutes') + '">' + o[1] + '</li>';
-}).join('');
+function remplirAnnees() {
+  var options = [['toutes', 'Toutes les années']];
+  for (var y = apres() ? 2026 : 2025; y >= 2019; y--) options.push([String(y), String(y)]);
+  if (filtre === '2026' && !apres()) { filtre = 'toutes'; dd.querySelector('.libelle').textContent = 'Toutes les années'; }
+  ddListe.innerHTML = options.map(function (o) {
+    return '<li role="option" data-valeur="' + o[0] + '" aria-selected="' + (o[0] === filtre) + '">' + o[1] + '</li>';
+  }).join('');
+}
+remplirAnnees();
+// l'état avant/après est posé par la visionneuse sur la racine : on suit ses changements
+new MutationObserver(function () { pageCourante = 0; remplirAnnees(); rendre(); })
+  .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+// un dossier de l'archive des Rencontres ramène au bloc de la Rencontre
+document.getElementById('dossier-2026').addEventListener('click', function () {
+  document.querySelector('.rencontre').scrollIntoView({ behavior: 'smooth' });
+});
 function fermer() { dd.classList.remove('ouvert'); ddBtn.setAttribute('aria-expanded', false); }
 ddBtn.addEventListener('click', function () { ddBtn.setAttribute('aria-expanded', dd.classList.toggle('ouvert')); });
 ddListe.addEventListener('click', function (e) {
