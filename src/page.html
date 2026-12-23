@@ -73,7 +73,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rencontre{color:var(--bleu)}
 .rencontre .texte{max-width:856px;display:flex;flex-direction:column;gap:24px}
 .bloc-laureats{display:flex;flex-direction:column;gap:24px}
-.grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.grille{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 24px}
 .carte{border:1px solid var(--noir);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;color:var(--noir)}
 .visuel{background:var(--voile);color:var(--bleu);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;font:300 14px/20px Roboto, sans-serif}
 .carte .visuel{aspect-ratio:272/411;margin-bottom:12px}
@@ -512,7 +512,7 @@ var recents = ouvrages.map(function (o) { return { annee: 2026, auteurs: o.auteu
 function apres() { return document.documentElement.classList.contains('apres'); }
 var filtre = 'toutes', pageCourante = 0;
 var grille = document.getElementById('grille'), prec = document.getElementById('prec'), suiv = document.getElementById('suiv');
-function parPage() { return window.innerWidth <= 750 ? 4 : window.innerWidth <= 1000 ? 6 : 8; }
+function parPage() { return window.innerWidth <= 750 ? 4 : window.innerWidth <= 1000 ? 6 : 10; }
 function rendre() {
   var cartes = apres() ? recents.concat(anciens) : anciens;
   var liste = cartes.filter(function (c) { return filtre === 'toutes' || String(c.annee) === filtre; });
