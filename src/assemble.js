@@ -17,6 +17,8 @@ const rempl = {
   LOREM: lorem,
   PLUS: plus,
   LECTURE: lecture,
+  COUV1: 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, 'couverture-2026-1.jpg')).toString('base64'),
+  COUV2: 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, 'couverture-2026-2.jpg')).toString('base64'),
   VARIANTE: process.argv[3] || 'vignettes',
   COPYRIGHT: '© 2025 \u2014 Création agence Deux Quatre' // texte du pied de page du site actuel, repris tel quel
 };

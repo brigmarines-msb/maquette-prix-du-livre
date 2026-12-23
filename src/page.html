@@ -151,6 +151,8 @@ button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
 /* desktop : la couverture reste accrochée à gauche pendant que la colonne de droite défile */
 .col-titre{flex:0 0 330px;position:sticky;top:32px}
 .couverture{width:306px;aspect-ratio:2/3}
+img.couverture{display:block;height:auto;aspect-ratio:auto}
+img.image-carte{display:block;width:100%;height:auto;margin-bottom:12px}
 .col-contenu{flex:1;min-width:0;display:flex;flex-direction:column;gap:40px}
 .bloc{border-top:2px solid var(--bleu);padding-top:16px}
 .bloc h4, .bloc summary{font:var(--intertitre);color:var(--bleu)}
@@ -381,7 +383,7 @@ details.bloc summary::-webkit-details-marker{display:none}
     <button type="button" class="pastille fermer" aria-label="Fermer"><svg class="plus" viewBox="0 0 24 24" style="transform:rotate(45deg)"><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="4" x2="12" y2="20"/></svg></button>
     <h3 id="fiche-titre"></h3>
     <div class="colonnes">
-      <div class="col-titre"><div class="visuel couverture">Photo de la couverture du livre</div></div>
+      <div class="col-titre" id="fiche-couverture"></div>
       <div class="col-contenu">
         <div class="bloc"><h4>Parcours</h4><div class="auteurs" id="fiche-auteurs"></div></div>
         <details class="bloc"><summary>Résumé de l'ouvrage {{PLUS}}</summary><div class="depli"><p>{{LOREM}}</p></div></details>
@@ -426,10 +428,17 @@ document.querySelectorAll('.entete-acc').forEach(function (b) {
 
 // Lauréats de l'édition : vignettes qui ouvrent la fiche de l'ouvrage
 var ouvrages = [
-  { titre: 'Titre de l\'ouvrage, lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor', auteurs: 2 },
-  { titre: 'Titre de l\'ouvrage', auteurs: 1 }
+  { titre: 'Droit social des gens de mer', auteurs: ['Bernard Martin', 'Patrick Chaumette'], couverture: '{{COUV1}}' },
+  { titre: 'L\'exécution des décisions de justice prud\'homales', auteurs: ['Marien Malet'], couverture: '{{COUV2}}' }
 ];
-function personnes(n, gabarit) { var s = ''; for (var i = 0; i < n; i++) s += gabarit; return s; }
+// répète un gabarit : pour chaque nom d'une liste ({nom} est remplacé), ou n fois
+function personnes(n, gabarit) {
+  var s = '', i;
+  if (typeof n === 'number') { for (i = 0; i < n; i++) s += gabarit; return s; }
+  for (i = 0; i < n.length; i++) s += gabarit.split('{nom}').join(n[i]);
+  return s;
+}
+function couverture(o, classe) { return '<img class="' + classe + '" src="' + o.couverture + '" alt="Couverture de l\'ouvrage ' + o.titre.replace(/"/g, '') + '">'; }
 // Variante choisie à l'assemblage : « vignettes » (fiche en fenêtre) ou « lignes » (accordéons dans la page)
 var VARIANTE = '{{VARIANTE}}';
 var zone = document.getElementById('laureats');
@@ -437,29 +446,30 @@ if (VARIANTE === 'lignes') {
   zone.className = 'lignes';
   zone.innerHTML = ouvrages.map(function (o) {
     return '<article class="ligne"><h4 class="titre-ouvrage">' + o.titre + '</h4><div class="colonnes">' +
-      '<div class="col-titre"><div class="visuel couverture">Couverture</div></div>' +
+      '<div class="col-titre">' + couverture(o, 'couverture') + '</div>' +
       '<div class="col-contenu"><div class="signataires">' +
-      personnes(o.auteurs, '<div><p class="nom">Prénom Nom</p><p>Titres et fonctions</p></div>') + '</div>' +
+      personnes(o.auteurs, '<div><p class="nom">{nom}</p><p>Titres et fonctions</p></div>') + '</div>' +
       '<div class="accordeons">' +
       '<details class="bloc"><summary>Parcours ' + PLUS + '</summary><div class="depli">' +
-      personnes(o.auteurs, '<div class="qr"><p class="question">Prénom Nom</p><p>' + LOREM + '</p></div>') + '</div></details>' +
+      personnes(o.auteurs, '<div class="qr"><p class="question">{nom}</p><p>' + LOREM + '</p></div>') + '</div></details>' +
       '<details class="bloc"><summary>Résumé de l\'ouvrage ' + PLUS + '</summary><div class="depli"><p>' + LOREM + '</p></div></details>' +
       '<details class="bloc"><summary>Interview ' + PLUS + '</summary><div class="depli">' +
       personnes(2, '<div class="qr"><p class="question">Question</p><p>' + LOREM + '</p></div>') + '</div></details>' +
       '</div></div></div></article>';
   }).join('');
 } else zone.innerHTML = ouvrages.map(function (o, i) {
-  return '<button type="button" class="carte" data-ouvrage="' + i + '"><div class="visuel">Couverture</div>' +
+  return '<button type="button" class="carte" data-ouvrage="' + i + '">' + couverture(o, 'image-carte') +
     '<p class="titre">' + o.titre + '</p>' +
-    personnes(o.auteurs, '<div class="personne"><p class="nom">Prénom Nom</p><p class="fonction">Titres et fonctions</p></div>') +
+    personnes(o.auteurs, '<div class="personne"><p class="nom">{nom}</p><p class="fonction">Titres et fonctions</p></div>') +
     '<div class="ouvrir"><span class="pastille">' + PLUS + '</span></div></button>';
 }).join('');
 var fiche = document.getElementById('fiche'), declencheur = null;
 function ouvrirFiche(i, source) {
   var o = ouvrages[i];
   document.getElementById('fiche-titre').textContent = o.titre;
+  document.getElementById('fiche-couverture').innerHTML = couverture(o, 'couverture');
   document.getElementById('fiche-auteurs').innerHTML = personnes(o.auteurs,
-    '<div class="auteur"><p class="nom">Prénom Nom</p><p>Titres et fonctions</p><p class="parcours">' + LOREM + '</p></div>');
+    '<div class="auteur"><p class="nom">{nom}</p><p>Titres et fonctions</p><p class="parcours">' + LOREM + '</p></div>');
   fiche.querySelectorAll('details').forEach(function (d) { d.open = false; });
   fiche.classList.add('ouverte'); fiche.scrollTop = 0;
   document.body.style.overflow = 'hidden';
