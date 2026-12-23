@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Planète Social : page Prix du Livre (maquette)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
 <style>
 /* Couleurs et mesures reprises de la maquette Figma (variables « Couleurs ») */
 :root{
@@ -93,7 +93,8 @@ button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
 .lignes{display:flex;flex-direction:column;color:var(--noir)}
 .ligne{display:flex;flex-direction:column;gap:24px;padding:40px 0;border-top:1px solid var(--bleu)}
 .ligne:last-child{padding-bottom:0}
-.ligne h4.titre-ouvrage{font:var(--intertitre)}
+.ligne h4.titre-ouvrage{font:var(--intertitre);font-style:italic}
+#fiche-titre{font-style:italic}
 .ligne .colonnes{gap:24px}
 .ligne .col-titre{flex:0 0 306px}
 .ligne .couverture{width:200px}
@@ -107,6 +108,12 @@ button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
 .apres .apres-seulement{display:block}
 .apres .avant-seulement{display:none}
 .dossier .visuel{aspect-ratio:3/2}
+/* Page dédiée à une Rencontre : seuls restent l'en-tête, le bloc de la Rencontre et le pied de page */
+html.dossier .bandeau, html.dossier .presentation, html.dossier .editions, html.dossier .archive{display:none}
+html.dossier.apres .bloc-laureats{display:flex}
+.retour{display:none;align-self:flex-start;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font:500 16px/20px Roboto,sans-serif;color:var(--bleu)}
+.retour svg{width:16px;height:16px}
+html.dossier .retour{display:inline-flex}
 
 /* Bandeau vidéo : bleu */
 .bandeau-video{background:var(--bleu);color:var(--blanc)}
@@ -306,6 +313,7 @@ details.bloc summary::-webkit-details-marker{display:none}
 
   <section class="section rencontre">
     <div class="contenu">
+      <button type="button" class="retour" id="retour"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prix du Livre</button>
       <div class="texte">
         <h2>Rencontre Prix du Livre 2026</h2>
         <p>{{LOREM}}</p>
@@ -537,12 +545,12 @@ function remplirAnnees() {
 }
 remplirAnnees();
 // l'état avant/après est posé par la visionneuse sur la racine : on suit ses changements
-new MutationObserver(function () { pageCourante = 0; remplirAnnees(); rendre(); })
+new MutationObserver(function () { if (!apres() && document.documentElement.classList.contains('dossier')) vueDossier(false); pageCourante = 0; remplirAnnees(); rendre(); })
   .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-// un dossier de l'archive des Rencontres ramène au bloc de la Rencontre
-document.getElementById('dossier-2026').addEventListener('click', function () {
-  document.querySelector('.rencontre').scrollIntoView({ behavior: 'smooth' });
-});
+// un dossier de l'archive des Rencontres ouvre la page dédiée à cette Rencontre
+function vueDossier(ouverte) { document.documentElement.classList.toggle('dossier', ouverte); window.scrollTo(0, 0); }
+document.getElementById('dossier-2026').addEventListener('click', function () { vueDossier(true); });
+document.getElementById('retour').addEventListener('click', function () { vueDossier(false); });
 function fermer() { dd.classList.remove('ouvert'); ddBtn.setAttribute('aria-expanded', false); }
 ddBtn.addEventListener('click', function () { ddBtn.setAttribute('aria-expanded', dd.classList.toggle('ouvert')); });
 ddListe.addEventListener('click', function (e) {
