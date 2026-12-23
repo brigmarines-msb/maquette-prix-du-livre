@@ -58,6 +58,7 @@ body{background:#E9E9EC;font:400 14px/20px Roboto, sans-serif;color:#1A3167;disp
   --corps:300 20px/32px Roboto, sans-serif;
   --corps-gras:700 20px/32px Roboto, sans-serif;
   --chapo:700 24px/31px Roboto, sans-serif;
+  --titre-laureats:900 34px/42px Roboto, sans-serif;
   --pad-section:96px;
   --gap-section:48px;
 }
@@ -103,6 +104,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .section .contenu{padding-top:var(--pad-section);padding-bottom:var(--pad-section);display:flex;flex-direction:column;gap:var(--gap-section)}
 .section h2{font:var(--titre-section);color:var(--bleu)}
 .section h3.sous-titre{font:var(--intertitre);color:var(--bleu)}
+/* titre des lauréats de l'édition : entre le titre de section et l'intertitre */
+.section h3.sous-titre.grand{font:var(--titre-laureats)}
 
 /* Rencontre et lauréats de l'édition : fond crème, texte bleu */
 .rencontre{color:var(--bleu)}
@@ -221,6 +224,7 @@ details.bloc summary::-webkit-details-marker{display:none}
     --corps:300 16px/22.4px Roboto, sans-serif;
     --corps-gras:700 16px/22.4px Roboto, sans-serif;
     --chapo:700 16px/22.4px Roboto, sans-serif;
+    --titre-laureats:900 24px/31px Roboto, sans-serif;
     --pad-section:72px;
     --gap-section:32px;
   }
@@ -416,7 +420,7 @@ details.bloc summary::-webkit-details-marker{display:none}
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
       </div>
       <div class=&quot;bloc-laureats&quot;>
-        <h3 class=&quot;sous-titre&quot;>Lauréats 2026</h3>
+        <h3 class=&quot;sous-titre grand&quot;>Lauréats 2026</h3>
         <div class=&quot;grille&quot; id=&quot;laureats&quot;></div>
       </div>
     </div>

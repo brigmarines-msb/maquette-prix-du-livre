@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Planète Social : page Prix du Livre (maquette)</title>
-<meta name="claude:search" content="Maquette HTML responsive de la page Prix du Livre du site Planète Social, présentée dans une visionneuse. Trois boutons affichent la page en largeur ordinateur, tablette ou mobile. Fond crème et bleu, typographie Roboto, contenus en placeholder.">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Visionneuse : la page est chargée dans un cadre à la largeur du format choisi, réduite si la fenêtre est plus étroite */
@@ -13,10 +12,11 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:#E9E9EC;font:400 14px/20px Roboto, sans-serif;color:#1A3167;display:flex;flex-direction:column;overflow:hidden}
-.barre{flex:0 0 auto;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:#fff;border-bottom:1px solid #D5D7DE}
+.barre{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:center;padding:10px 12px;background:#fff;border-bottom:1px solid #D5D7DE}
+.groupe{display:flex;gap:8px;align-items:center}
 .barre button{font:500 14px/20px Roboto, sans-serif;color:#274A9B;background:none;border:1px solid #274A9B;border-radius:100px;height:36px;padding:0 18px;cursor:pointer}
 .barre button[aria-pressed="true"]{background:#274A9B;color:#fff}
-.barre .mesure{margin-left:8px;color:#6B7280;min-width:72px}
+.barre .mesure{color:#6B7280;min-width:96px}
 .scene{flex:1 1 auto;position:relative;overflow:hidden}
 .cadre{position:absolute;top:0;left:50%;transform-origin:top left;background:#fff;box-shadow:0 0 0 1px #D5D7DE, 0 8px 30px rgba(26,49,103,.12)}
 .cadre iframe{display:block;width:100%;height:100%;border:0}
@@ -24,19 +24,25 @@ body{background:#E9E9EC;font:400 14px/20px Roboto, sans-serif;color:#1A3167;disp
 </style>
 </head>
 <body>
-<div class="barre" role="toolbar" aria-label="Format d'affichage">
-  <button type="button" data-largeur="1440" aria-pressed="false">Ordinateur</button>
-  <button type="button" data-largeur="768" aria-pressed="false">Tablette</button>
-  <button type="button" data-largeur="375" aria-pressed="false">Mobile</button>
-  <span class="mesure" aria-live="polite"></span>
+<div class="barre">
+  <div class="groupe" role="toolbar" aria-label="Format d'affichage">
+    <button type="button" data-largeur="1440" aria-pressed="false">Ordinateur</button>
+    <button type="button" data-largeur="768" aria-pressed="false">Tablette</button>
+    <button type="button" data-largeur="375" aria-pressed="false">Mobile</button>
+    <span class="mesure" aria-live="polite"></span>
+  </div>
+  <div class="groupe" role="toolbar" aria-label="État de la page">
+    <button type="button" data-etat="avant" aria-pressed="true">Avant le 28 janvier</button>
+    <button type="button" data-etat="apres" aria-pressed="false">Après le 28 janvier</button>
+  </div>
 </div>
 <div class="scene"><div class="cadre"><iframe srcdoc="<!DOCTYPE html>
 <html lang=&quot;fr&quot;>
 <head>
 <meta charset=&quot;utf-8&quot;>
 <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;>
 <title>Planète Social : page Prix du Livre (maquette)</title>
-<meta name=&quot;claude:search&quot; content=&quot;Maquette HTML responsive de la page Prix du Livre du site Planète Social. On y parcourt le bandeau, la présentation, le choix de l'édition, les lauréats de l'année, la rencontre en vidéo et l'archive des lauréats filtrable par année. Fond crème et bleu, typographie Roboto, contenus en placeholder.&quot;>
 <link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
 <link href=&quot;https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
 <style>
@@ -46,42 +52,44 @@ body{background:#E9E9EC;font:400 14px/20px Roboto, sans-serif;color:#1A3167;disp
   --bleu:#274A9B; --bleu-fonce:#1A3167; --creme:#FFF4E6; --blanc:#fff; --noir:#000; --rouge-pdl:#FA183E;
   --voile:rgba(39,74,155,.12);
   --marge:72px;
-  /* styles de texte Desktop */
   --titre:900 44px/53px Roboto, sans-serif;
   --titre-section:900 44px/53px Roboto, sans-serif;
   --intertitre:700 24px/31px Roboto, sans-serif;
   --corps:300 20px/32px Roboto, sans-serif;
   --corps-gras:700 20px/32px Roboto, sans-serif;
   --chapo:700 24px/31px Roboto, sans-serif;
+  --titre-laureats:900 34px/42px Roboto, sans-serif;
   --pad-section:96px;
   --gap-section:48px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--creme);color:var(--noir);font:var(--corps);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,p,ul{margin:0;padding:0}
+h1,h2,h3,h4,h5,p,ul{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .contenu{max-width:1440px;margin:0 auto;padding-left:var(--marge);padding-right:var(--marge)}
 
 /* En-tête */
-.entete{background:var(--bleu);color:var(--blanc);position:relative}
+.entete{background:var(--bleu);color:var(--blanc);position:relative;z-index:20}
 .entete .contenu{height:103px;display:flex;align-items:center;justify-content:space-between}
 .logo-ps svg{display:block;height:39px;width:auto}
 .nav{display:flex;gap:32px;font:500 16px/20px Roboto, sans-serif}
-.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav a:hover, .nav .parent:hover{text-decoration:underline;text-underline-offset:4px}
+.avec-sous-menu{position:relative}
+.sous-menu{display:none;position:absolute;left:-20px;top:100%;padding:38px 20px 20px;background:var(--bleu);flex-direction:column;gap:20px;white-space:nowrap}
+.avec-sous-menu:hover .sous-menu, .avec-sous-menu:focus-within .sous-menu{display:flex}
 .burger{display:none;width:28px;height:28px;align-items:center;justify-content:center}
 
-/* Bandeau */
-.bandeau{background:var(--creme)}
-.bandeau .contenu{padding-top:96px;padding-bottom:48px;display:flex;justify-content:center}
-.logo-pdl svg{display:block;height:300px;width:auto}
+/* Bandeau (hauteur réduite pour que le choix de l'édition soit visible à l'arrivée) */
+.bandeau .contenu{padding-top:40px;padding-bottom:24px;display:flex;justify-content:center}
+.logo-pdl svg{display:block;height:180px;width:auto}
 
 /* Présentation */
-.presentation{background:linear-gradient(180deg,var(--creme) 0%,var(--creme) 46.6%,var(--bleu-fonce) 100%)}
-.presentation .contenu{padding-top:96px;padding-bottom:180px;display:flex;gap:24px;align-items:flex-start}
+.presentation{background:linear-gradient(180deg,var(--creme) 0%,var(--creme) 40%,var(--bleu-fonce) 100%)}
+.presentation .contenu{padding-top:48px;padding-bottom:96px;display:flex;gap:24px;align-items:flex-start}
 .presentation h1{font:var(--titre);color:var(--bleu);flex:0 0 416px}
 .presentation .texte{flex:1;display:flex;flex-direction:column;gap:24px}
 .chapo{font:var(--chapo)}
@@ -95,42 +103,50 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Sections */
 .section .contenu{padding-top:var(--pad-section);padding-bottom:var(--pad-section);display:flex;flex-direction:column;gap:var(--gap-section)}
 .section h2{font:var(--titre-section);color:var(--bleu)}
-.section.bleue{background:var(--bleu);color:var(--blanc)}
-.section.bleue h2{color:var(--blanc)}
+.section h3.sous-titre{font:var(--intertitre);color:var(--bleu)}
+/* titre des lauréats de l'édition : entre le titre de section et l'intertitre */
+.section h3.sous-titre.grand{font:var(--titre-laureats)}
 
-/* Lauréat de l'année */
-.laureat .contenu{gap:40px}
-.ouvrage{display:flex;flex-direction:column;gap:24px}
-.ouvrage h3{font:var(--intertitre)}
-.ouvrage + .filet-fin{height:1px;background:var(--bleu)}
-.ouvrage.premier{padding-bottom:40px}
-.ouvrage.suivant{padding-top:40px}
-.colonnes{display:flex;gap:24px;align-items:flex-start}
-/* desktop : la couverture reste accrochée à gauche pendant que la colonne de droite défile */
-.col-titre{flex:0 0 416px;position:sticky;top:32px}
-.col-contenu{flex:1;min-width:0;display:flex;flex-direction:column;gap:48px}
-.images{display:contents}
+/* Rencontre et lauréats de l'édition : fond crème, texte bleu */
+.rencontre{color:var(--bleu)}
+.rencontre .texte{max-width:856px;display:flex;flex-direction:column;gap:24px}
+.bloc-laureats{display:flex;flex-direction:column;gap:24px}
+.grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.carte{border:1px solid var(--noir);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;color:var(--noir)}
 .visuel{background:var(--voile);color:var(--bleu);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;font:300 14px/20px Roboto, sans-serif}
-.couverture{width:306px;aspect-ratio:2/3}
-.remise{width:100%;aspect-ratio:856/571}
-.editorial{display:contents}
-.bloc{border-top:2px solid var(--bleu);padding-top:16px}
-.bloc h4, .bloc summary{font:var(--intertitre);color:var(--bleu)}
-.auteurs{display:flex;flex-direction:column;gap:32px;margin-top:16px}
-.auteur{display:flex;flex-direction:column;gap:4px}
-.auteur .nom{font:var(--corps-gras)}
-.auteur .parcours{padding-top:8px}
-details.bloc summary{list-style:none;display:flex;gap:16px;align-items:center;justify-content:space-between;cursor:pointer}
-details.bloc summary::-webkit-details-marker{display:none}
+.carte .visuel{aspect-ratio:272/411;margin-bottom:12px}
+.carte .annee{font:700 16px/22px Roboto, sans-serif;color:var(--rouge-pdl)}
+.carte .titre{font:700 18px/24px Roboto, sans-serif}
+.carte .nom{font:500 16px/22px Roboto, sans-serif}
+.carte .fonction{font:300 14px/20px Roboto, sans-serif}
+.carte .personne + .personne{margin-top:8px}
+button.carte{width:100%;cursor:pointer;transition:box-shadow .15s}
+button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
+.carte .ouvrir{margin-top:auto;padding-top:8px;display:flex;justify-content:flex-end}
+.pastille{width:40px;height:40px;border:1px solid var(--bleu);border-radius:50%;color:var(--bleu);display:flex;align-items:center;justify-content:center}
 .plus{flex:0 0 24px;width:24px;height:24px}
 .plus line{stroke:currentColor;stroke-width:2}
-[open] > summary .plus .v, .ouvert .plus .v{display:none}
-.depli{padding-top:16px;display:flex;flex-direction:column;gap:16px}
-.qr{display:flex;flex-direction:column;gap:4px}
-.qr .question{font:var(--corps-gras)}
 
-/* Rencontre */
-.rencontre .texte{max-width:856px;display:flex;flex-direction:column;gap:24px}
+/* Variante sans fenêtre : un ouvrage par ligne, contenus en accordéons */
+.lignes{display:flex;flex-direction:column;color:var(--noir)}
+.ligne{display:flex;flex-direction:column;gap:24px;padding:40px 0;border-top:1px solid var(--bleu)}
+.ligne:last-child{padding-bottom:0}
+.ligne h4.titre-ouvrage{font:var(--intertitre)}
+.ligne .colonnes{gap:24px}
+.ligne .col-titre{flex:0 0 306px}
+.ligne .couverture{width:200px}
+.ligne .col-contenu{gap:32px}
+.ligne .signataires{display:flex;flex-direction:column;gap:12px}
+.ligne .signataires .nom{font:var(--corps-gras)}
+.ligne .accordeons{display:flex;flex-direction:column;gap:24px}
+
+/* Contenus publiés après la Rencontre : masqués tant que la page est dans l'état « avant » */
+.apres-seulement{display:none}
+.apres .apres-seulement{display:block}
+
+/* Bandeau vidéo : bleu */
+.bandeau-video{background:var(--bleu);color:var(--blanc)}
+.bandeau-video .contenu{padding-top:72px;padding-bottom:72px}
 .videos{display:flex;gap:24px}
 .carte-video{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
 .carte-video .corps-video{display:contents}
@@ -140,8 +156,16 @@ details.bloc summary::-webkit-details-marker{display:none}
 .bouton{display:inline-flex;align-items:center;height:40px;padding:0 32px;border:1px solid currentColor;border-radius:100px;font:400 14px/20px Roboto, sans-serif}
 .bouton:hover{background:var(--blanc);color:var(--bleu)}
 .entete-acc{display:none}
+.ouvert > .entete-acc .plus .v, [open] > summary .plus .v{display:none}
 
-/* Lauréats depuis 2019 */
+/* Galerie photo */
+.galerie .contenu{padding-top:72px;padding-bottom:0;display:flex;flex-direction:column;gap:24px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.photos .visuel{aspect-ratio:3/2}
+
+/* Lauréats des éditions précédentes */
+.archive .contenu{position:relative}
+.archive .contenu::before{content:&quot;&quot;;position:absolute;left:var(--marge);right:var(--marge);top:0;height:1px;background:var(--bleu)}
 .deroulant{position:relative;width:240px}
 .deroulant > button{width:100%;height:40px;padding:0 16px 0 20px;border:1px solid var(--bleu);border-radius:100px;color:var(--bleu);display:flex;gap:12px;align-items:center;justify-content:space-between;font:400 14px/20px Roboto, sans-serif}
 .deroulant > button svg{width:20px;height:20px;transition:transform .15s}
@@ -151,17 +175,32 @@ details.bloc summary::-webkit-details-marker{display:none}
 .liste li{height:36px;padding:0 20px;display:flex;align-items:center;cursor:pointer}
 .liste li:hover{background:rgba(39,74,155,.06)}
 .liste li[aria-selected=&quot;true&quot;]{font-weight:700;background:rgba(39,74,155,.10)}
-.grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
-.carte{border:1px solid var(--noir);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.carte .visuel{aspect-ratio:272/411;margin-bottom:12px}
-.carte .annee{font:700 16px/22px Roboto, sans-serif;color:var(--rouge-pdl)}
-.carte .titre{font:700 18px/24px Roboto, sans-serif}
-.carte .nom{font:500 16px/22px Roboto, sans-serif}
-.carte .fonction{font:300 14px/20px Roboto, sans-serif}
 .fleches{display:flex;gap:16px;justify-content:center;padding-top:8px}
-.fleches button{width:40px;height:40px;border:1px solid var(--bleu);border-radius:50%;color:var(--bleu);display:flex;align-items:center;justify-content:center}
 .fleches button:disabled{opacity:.3;cursor:default}
 .fleches svg{width:20px;height:20px}
+
+/* Fiche d'un ouvrage lauréat (parcours, résumé, interview) */
+.fiche{display:none;position:fixed;inset:0;z-index:50;background:rgba(26,49,103,.6);padding:32px;overflow:auto}
+.fiche.ouverte{display:block}
+.fiche .panneau{position:relative;max-width:1160px;margin:0 auto;background:var(--creme);padding:56px;display:flex;flex-direction:column;gap:24px}
+.fiche .fermer{position:absolute;top:16px;right:16px}
+.fiche h3{font:var(--intertitre);padding-right:40px}
+.colonnes{display:flex;gap:24px;align-items:flex-start}
+/* desktop : la couverture reste accrochée à gauche pendant que la colonne de droite défile */
+.col-titre{flex:0 0 330px;position:sticky;top:32px}
+.couverture{width:306px;aspect-ratio:2/3}
+.col-contenu{flex:1;min-width:0;display:flex;flex-direction:column;gap:40px}
+.bloc{border-top:2px solid var(--bleu);padding-top:16px}
+.bloc h4, .bloc summary{font:var(--intertitre);color:var(--bleu)}
+.auteurs{display:flex;flex-direction:column;gap:32px;margin-top:16px}
+.auteur{display:flex;flex-direction:column;gap:4px}
+.auteur .nom{font:var(--corps-gras)}
+.auteur .parcours{padding-top:8px}
+details.bloc summary{list-style:none;display:flex;gap:16px;align-items:center;justify-content:space-between;cursor:pointer}
+details.bloc summary::-webkit-details-marker{display:none}
+.depli{padding-top:16px;display:flex;flex-direction:column;gap:16px}
+.qr{display:flex;flex-direction:column;gap:4px}
+.qr .question{font:var(--corps-gras)}
 
 /* Pied de page */
 .pied .contenu{padding-top:64px;padding-bottom:32px;display:flex;flex-direction:column;gap:48px}
@@ -169,7 +208,7 @@ details.bloc summary::-webkit-details-marker{display:none}
 .pied .logo-ps{flex:1}
 .pied .cols{flex:3;display:flex;gap:24px}
 .pied .col{flex:1;display:flex;flex-direction:column;gap:12px;font:300 14px/20px Roboto, sans-serif}
-.pied .col h5{margin:0;font:500 16px/22px Roboto, sans-serif}
+.pied .col h5{font:500 16px/22px Roboto, sans-serif}
 .pied .col a:hover{text-decoration:underline}
 .pied .copyright{text-align:center;font:300 14px/20px Roboto, sans-serif}
 
@@ -185,60 +224,70 @@ details.bloc summary::-webkit-details-marker{display:none}
     --corps:300 16px/22.4px Roboto, sans-serif;
     --corps-gras:700 16px/22.4px Roboto, sans-serif;
     --chapo:700 16px/22.4px Roboto, sans-serif;
+    --titre-laureats:900 24px/31px Roboto, sans-serif;
     --pad-section:72px;
     --gap-section:32px;
   }
   .entete .contenu{height:72px}
   .entete .logo-ps svg{height:32px}
   .burger{display:flex}
-  .nav{display:none;position:absolute;z-index:10;left:0;right:0;top:100%;background:var(--bleu);flex-direction:column;gap:0;padding:8px var(--marge) 24px;border-top:1px solid rgba(255,255,255,.25)}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bleu);flex-direction:column;gap:0;padding:8px var(--marge) 24px;border-top:1px solid rgba(255,255,255,.25)}
   .nav.ouvert{display:flex}
-  .nav a{padding:12px 0}
-  .bandeau .contenu{padding-top:72px;padding-bottom:40px}
-  .logo-pdl svg{height:220px}
-  .presentation{background:linear-gradient(180deg,var(--creme) 0%,var(--creme) 57.6%,var(--bleu-fonce) 100%)}
-  .presentation .contenu{padding-top:64px;padding-bottom:140px;flex-direction:column}
+  .nav a, .nav .parent{padding:12px 0;display:block}
+  .sous-menu{display:flex;position:static;padding:0 0 0 20px;gap:0}
+  .bandeau .contenu{padding-top:40px;padding-bottom:24px}
+  .logo-pdl svg{height:140px}
+  .presentation{background:linear-gradient(180deg,var(--creme) 0%,var(--creme) 50%,var(--bleu-fonce) 100%)}
+  .presentation .contenu{padding-top:40px;padding-bottom:96px;flex-direction:column}
   .presentation h1{flex:none}
   .editions .contenu{padding-top:20px;padding-bottom:20px}
-  .laureat .contenu{gap:32px}
-  .ouvrage{gap:32px}
-  .colonnes{display:contents}
-  .col-titre,.col-contenu{display:contents}
-  .images{display:flex;gap:20px;align-items:stretch}
-  .couverture{width:auto;flex:1;aspect-ratio:2/3}
-  .remise{width:auto;flex:2;aspect-ratio:auto}
-  .editorial{display:flex;flex-direction:column;gap:40px}
-  .auteurs{gap:24px}
-  .videos{gap:20px}
   .grille{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
-  .pied .contenu{padding-top:48px;gap:40px}
-  .pied .haut{flex-direction:column;gap:40px}
-  .pied .cols{gap:20px}
+  .bandeau-video .contenu{padding-top:56px;padding-bottom:56px}
+  .videos{gap:20px}
+  .galerie .contenu{padding-top:56px}
+  .photos{gap:20px}
+  .fiche{padding:20px}
+  .fiche .panneau{padding:48px 32px 40px}
+  .col-titre, .ligne .col-titre{flex-basis:200px}
+  .ligne .couverture{width:180px}
+  .ligne{padding:32px 0}
+  .couverture{width:180px}
+  .auteurs{gap:24px}
 }
 
 /* Mobile (maquette 375) */
 @media (max-width:750px){
   :root{--marge:20px;--pad-section:56px}
-  .bandeau .contenu{padding-top:52px;padding-bottom:28px}
-  .logo-pdl svg{height:160px}
-  .presentation{background:linear-gradient(180deg,var(--creme) 0%,var(--creme) 65.5%,var(--bleu-fonce) 100%)}
-  .presentation .contenu{padding-top:48px;padding-bottom:120px;gap:16px}
+  .bandeau .contenu{padding-top:28px;padding-bottom:16px}
+  .logo-pdl svg{height:96px}
+  .presentation{background:linear-gradient(180deg,var(--creme) 0%,var(--creme) 60%,var(--bleu-fonce) 100%)}
+  .presentation .contenu{padding-top:24px;padding-bottom:72px;gap:16px}
   .presentation .texte{gap:16px}
-  .images{flex-direction:column;gap:32px;align-items:flex-start}
-  .couverture{flex:none;width:180px}
-  .remise{flex:none;width:100%;aspect-ratio:335/223}
-  .editorial{gap:32px}
+  .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .carte{padding:12px}
   .videos{flex-direction:column;gap:40px}
   /* seconde vidéo en accordéon */
   .carte-video.accordeon{border-top:2px solid var(--blanc);padding-top:16px;align-items:stretch}
   .carte-video.accordeon > h3{display:none}
-  .carte-video.accordeon .entete-acc{display:flex;gap:16px;align-items:center;justify-content:space-between;width:100%;text-align:left;font:var(--intertitre)}
+  .carte-video.accordeon .entete-acc{display:flex;gap:16px;align-items:center;justify-content:space-between;width:100%;font:var(--intertitre)}
   .carte-video.accordeon .corps-video{display:none}
   .carte-video.accordeon.ouvert .corps-video{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .deroulant{width:100%}
-  .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
-  .carte{padding:12px}
+  .fiche{padding:0}
+  .fiche .panneau{min-height:100%;padding:56px 20px 40px}
+  .colonnes{flex-direction:column;gap:32px}
+  .col-titre, .ligne .col-titre{position:static;flex:none}
+  .ligne .couverture{width:140px}
+  .col-contenu{gap:32px;width:100%}
+  .pied .contenu{padding-top:48px;gap:40px}
+  .pied .haut{flex-direction:column;gap:40px}
   .pied .cols{flex-direction:column;gap:32px}
+}
+@media (max-width:1000px) and (min-width:751px){
+  .pied .contenu{padding-top:48px;gap:40px}
+  .pied .haut{flex-direction:column;gap:40px}
+  .pied .cols{gap:20px}
 }
 </style>
 </head>
@@ -280,7 +329,13 @@ details.bloc summary::-webkit-details-marker{display:none}
       <a href=&quot;#&quot;>Accueil</a>
       <a href=&quot;#&quot;>Missions</a>
       <a href=&quot;#&quot;>Comité scientifique</a>
-      <a href=&quot;#&quot;>Événements</a>
+      <div class=&quot;avec-sous-menu&quot;>
+        <a class=&quot;parent&quot; href=&quot;#&quot; aria-haspopup=&quot;true&quot;>Événements</a>
+        <div class=&quot;sous-menu&quot;>
+          <a href=&quot;#&quot; aria-current=&quot;page&quot;>Prix du Livre</a>
+          <a href=&quot;#&quot;>Colloque 2026</a>
+        </div>
+      </div>
       <a href=&quot;#&quot;>Ressources</a>
       <a href=&quot;#&quot;>Actualités</a>
       <a href=&quot;#&quot;>Contact</a>
@@ -354,117 +409,50 @@ details.bloc summary::-webkit-details-marker{display:none}
 
   <div class=&quot;editions&quot;>
     <div class=&quot;contenu&quot; role=&quot;tablist&quot; aria-label=&quot;Choix de l'édition&quot;>
-      <button class=&quot;onglet&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; data-annee=&quot;2026&quot;>2026</button>
-      <button class=&quot;onglet&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; data-annee=&quot;2025&quot;>2025</button>
+      <button class=&quot;onglet&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;>2026</button>
     </div>
   </div>
 
-  <section class=&quot;section laureat&quot;>
-    <div class=&quot;contenu&quot;>
-      <h2>Lauréats <span class=&quot;js-annee&quot;>2026</span></h2>
-
-      <article class=&quot;ouvrage premier&quot;>
-        <h3>Titre de l'ouvrage</h3>
-        <div class=&quot;colonnes&quot;>
-          <div class=&quot;col-titre&quot;><div class=&quot;images&quot;>
-            <div class=&quot;visuel couverture&quot;>Photo de la couverture du livre</div>
-            <div class=&quot;visuel remise mobile-tablette&quot;>Photo de la remise du prix</div>
-          </div></div>
-          <div class=&quot;col-contenu&quot;>
-            <div class=&quot;visuel remise desktop&quot;>Photo de la remise du prix</div>
-            <div class=&quot;editorial&quot;>
-              <div class=&quot;bloc&quot;>
-                <h4>Parcours</h4>
-                <div class=&quot;auteurs&quot;>
-                  <div class=&quot;auteur&quot;>
-                    <p class=&quot;nom&quot;>Prénom Nom</p>
-                    <p>Titres et fonctions</p>
-                    <p class=&quot;parcours&quot;>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                  </div>
-                  <div class=&quot;auteur&quot;>
-                    <p class=&quot;nom&quot;>Prénom Nom</p>
-                    <p>Titres et fonctions</p>
-                    <p class=&quot;parcours&quot;>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                  </div>
-                </div>
-              </div>
-              <details class=&quot;bloc&quot;>
-                <summary>Résumé de l'ouvrage <svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></summary>
-                <div class=&quot;depli&quot;><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
-              </details>
-              <details class=&quot;bloc&quot;>
-                <summary>Interview <svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></summary>
-                <div class=&quot;depli&quot;>
-                  <div class=&quot;qr&quot;><p class=&quot;question&quot;>Question</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
-                  <div class=&quot;qr&quot;><p class=&quot;question&quot;>Question</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </article>
-      <div class=&quot;filet-fin&quot;></div>
-
-      <article class=&quot;ouvrage suivant&quot;>
-        <h3>Titre de l'ouvrage</h3>
-        <div class=&quot;colonnes&quot;>
-          <div class=&quot;col-titre&quot;><div class=&quot;images&quot;>
-            <div class=&quot;visuel couverture&quot;>Photo de la couverture du livre</div>
-            <div class=&quot;visuel remise mobile-tablette&quot;>Photo de la remise du prix</div>
-          </div></div>
-          <div class=&quot;col-contenu&quot;>
-            <div class=&quot;visuel remise desktop&quot;>Photo de la remise du prix</div>
-            <div class=&quot;editorial&quot;>
-              <div class=&quot;bloc&quot;>
-                <h4>Parcours</h4>
-                <div class=&quot;auteurs&quot;>
-                  <div class=&quot;auteur&quot;>
-                    <p class=&quot;nom&quot;>Prénom Nom</p>
-                    <p>Titres et fonctions</p>
-                    <p class=&quot;parcours&quot;>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                  </div>
-                </div>
-              </div>
-              <details class=&quot;bloc&quot;>
-                <summary>Résumé de l'ouvrage <svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></summary>
-                <div class=&quot;depli&quot;><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
-              </details>
-              <details class=&quot;bloc&quot;>
-                <summary>Interview <svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></summary>
-                <div class=&quot;depli&quot;>
-                  <div class=&quot;qr&quot;><p class=&quot;question&quot;>Question</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
-                  <div class=&quot;qr&quot;><p class=&quot;question&quot;>Question</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class=&quot;section bleue rencontre&quot;>
+  <section class=&quot;section rencontre&quot;>
     <div class=&quot;contenu&quot;>
       <div class=&quot;texte&quot;>
-        <h2>Rencontre Prix du Livre <span class=&quot;js-annee&quot;>2026</span></h2>
+        <h2>Rencontre Prix du Livre 2026</h2>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
       </div>
-      <div class=&quot;videos&quot;>
-        <div class=&quot;carte-video&quot;>
-          <div class=&quot;video&quot;><svg viewBox=&quot;0 0 64 64&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;32&quot; cy=&quot;32&quot; r=&quot;31&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/><path d=&quot;M25 21l19 11-19 11z&quot; fill=&quot;#fff&quot;/></svg><span>Vidéo</span></div>
-          <h3>Captation de la table ronde</h3>
-          <a class=&quot;bouton&quot; href=&quot;#&quot;>Visionner</a>
-        </div>
-        <div class=&quot;carte-video accordeon&quot;>
-          <button class=&quot;entete-acc&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot;>Film de rétrospective <svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></button>
-          <div class=&quot;corps-video&quot;>
+      <div class=&quot;bloc-laureats&quot;>
+        <h3 class=&quot;sous-titre grand&quot;>Lauréats 2026</h3>
+        <div class=&quot;grille&quot; id=&quot;laureats&quot;></div>
+      </div>
+    </div>
+
+    <div class=&quot;bandeau-video apres-seulement&quot;>
+      <div class=&quot;contenu&quot;>
+        <div class=&quot;videos&quot;>
+          <div class=&quot;carte-video&quot;>
             <div class=&quot;video&quot;><svg viewBox=&quot;0 0 64 64&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;32&quot; cy=&quot;32&quot; r=&quot;31&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/><path d=&quot;M25 21l19 11-19 11z&quot; fill=&quot;#fff&quot;/></svg><span>Vidéo</span></div>
+            <h3>Captation de la table ronde</h3>
+            <a class=&quot;bouton&quot; href=&quot;#&quot;>Visionner</a>
           </div>
-          <h3>Film de rétrospective</h3>
-          <div class=&quot;corps-video&quot;><a class=&quot;bouton&quot; href=&quot;#&quot;>Visionner</a></div>
+          <div class=&quot;carte-video accordeon&quot;>
+            <button class=&quot;entete-acc&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot;>Film de rétrospective <svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></button>
+            <div class=&quot;corps-video&quot;><div class=&quot;video&quot;><svg viewBox=&quot;0 0 64 64&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;32&quot; cy=&quot;32&quot; r=&quot;31&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/><path d=&quot;M25 21l19 11-19 11z&quot; fill=&quot;#fff&quot;/></svg><span>Vidéo</span></div></div>
+            <h3>Film de rétrospective</h3>
+            <div class=&quot;corps-video&quot;><a class=&quot;bouton&quot; href=&quot;#&quot;>Visionner</a></div>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class=&quot;galerie apres-seulement&quot;>
+      <div class=&quot;contenu&quot;>
+        <h3 class=&quot;sous-titre&quot;>Galerie photo</h3>
+        <div class=&quot;photos&quot;>
+          <div class=&quot;visuel&quot;>Photo</div><div class=&quot;visuel&quot;>Photo</div><div class=&quot;visuel&quot;>Photo</div>
+          <div class=&quot;visuel&quot;>Photo</div><div class=&quot;visuel&quot;>Photo</div><div class=&quot;visuel&quot;>Photo</div>
+        </div>
+      </div>
+    </div>
+    <div class=&quot;apres-seulement&quot; style=&quot;height:var(--pad-section)&quot;></div>
   </section>
 
   <section class=&quot;section archive&quot;>
@@ -479,8 +467,8 @@ details.bloc summary::-webkit-details-marker{display:none}
       </div>
       <div class=&quot;grille&quot; id=&quot;grille&quot;></div>
       <div class=&quot;fleches&quot;>
-        <button type=&quot;button&quot; id=&quot;prec&quot; aria-label=&quot;Précédent&quot;><svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M15.5 10h-11M9.5 5l-5 5 5 5&quot;/></svg></button>
-        <button type=&quot;button&quot; id=&quot;suiv&quot; aria-label=&quot;Suivant&quot;><svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M4.5 10h11M10.5 5l5 5-5 5&quot;/></svg></button>
+        <button type=&quot;button&quot; class=&quot;pastille&quot; id=&quot;prec&quot; aria-label=&quot;Précédent&quot;><svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M15.5 10h-11M9.5 5l-5 5 5 5&quot;/></svg></button>
+        <button type=&quot;button&quot; class=&quot;pastille&quot; id=&quot;suiv&quot; aria-label=&quot;Suivant&quot;><svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M4.5 10h11M10.5 5l5 5-5 5&quot;/></svg></button>
       </div>
     </div>
   </section>
@@ -526,13 +514,29 @@ details.bloc summary::-webkit-details-marker{display:none}
   </div>
 </footer>
 
-<style>
-/* la photo de remise change de place entre desktop (colonne de droite) et tablette/mobile (à côté de la couverture) */
-.remise.mobile-tablette{display:none}
-@media (max-width:1000px){ .remise.desktop{display:none} .remise.mobile-tablette{display:flex} }
-</style>
+<!-- Fiche d'un ouvrage lauréat -->
+<div class=&quot;fiche&quot; id=&quot;fiche&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;fiche-titre&quot;>
+  <div class=&quot;panneau&quot;>
+    <button type=&quot;button&quot; class=&quot;pastille fermer&quot; aria-label=&quot;Fermer&quot;><svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; style=&quot;transform:rotate(45deg)&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></button>
+    <h3 id=&quot;fiche-titre&quot;></h3>
+    <div class=&quot;colonnes&quot;>
+      <div class=&quot;col-titre&quot;><div class=&quot;visuel couverture&quot;>Photo de la couverture du livre</div></div>
+      <div class=&quot;col-contenu&quot;>
+        <div class=&quot;bloc&quot;><h4>Parcours</h4><div class=&quot;auteurs&quot; id=&quot;fiche-auteurs&quot;></div></div>
+        <details class=&quot;bloc&quot;><summary>Résumé de l'ouvrage <svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></summary><div class=&quot;depli&quot;><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div></details>
+        <details class=&quot;bloc&quot;><summary>Interview <svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg></summary><div class=&quot;depli&quot;>
+          <div class=&quot;qr&quot;><p class=&quot;question&quot;>Question</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
+          <div class=&quot;qr&quot;><p class=&quot;question&quot;>Question</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
+var LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.';
+var PLUS = '<svg class=&quot;plus&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;><line x1=&quot;4&quot; y1=&quot;12&quot; x2=&quot;20&quot; y2=&quot;12&quot;/><line class=&quot;v&quot; x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;20&quot;/></svg>';
+
 // Recadrage des logos sur leur dessin (les SVG d'origine ont un plan de travail carré)
 document.querySelectorAll('.logo-ps svg, .logo-pdl svg').forEach(function (svg) {
   try {
@@ -543,36 +547,75 @@ document.querySelectorAll('.logo-ps svg, .logo-pdl svg').forEach(function (svg) 
 
 // Liens factices de la maquette : ne pas remonter en haut de page
 document.addEventListener('click', function (e) {
-  var a = e.target.closest('a[href=&quot;#&quot;]');
-  if (a) e.preventDefault();
+  if (e.target.closest('a[href=&quot;#&quot;]')) e.preventDefault();
 });
 
 // Menu burger (tablette et mobile)
 var burger = document.querySelector('.burger'), nav = document.getElementById('nav');
 burger.addEventListener('click', function () {
-  var o = nav.classList.toggle('ouvert');
-  burger.setAttribute('aria-expanded', o);
-});
-
-// Onglets d'édition : le millésime change dans les titres
-document.querySelectorAll('.onglet').forEach(function (o) {
-  o.addEventListener('click', function () {
-    document.querySelectorAll('.onglet').forEach(function (x) { x.setAttribute('aria-selected', x === o); });
-    document.querySelectorAll('.js-annee').forEach(function (s) { s.textContent = o.dataset.annee; });
-  });
+  burger.setAttribute('aria-expanded', nav.classList.toggle('ouvert'));
 });
 
 // Accordéon de la seconde vidéo (mobile)
 document.querySelectorAll('.entete-acc').forEach(function (b) {
   b.addEventListener('click', function () {
-    var o = b.parentNode.classList.toggle('ouvert');
-    b.setAttribute('aria-expanded', o);
+    b.setAttribute('aria-expanded', b.parentNode.classList.toggle('ouvert'));
   });
 });
 
-// Archive des lauréats : filtre par année et pagination selon le format
+// Lauréats de l'édition : vignettes qui ouvrent la fiche de l'ouvrage
+var ouvrages = [
+  { titre: 'Titre de l\'ouvrage, lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor', auteurs: 2 },
+  { titre: 'Titre de l\'ouvrage', auteurs: 1 }
+];
+function personnes(n, gabarit) { var s = ''; for (var i = 0; i < n; i++) s += gabarit; return s; }
+// Variante choisie à l'assemblage : « vignettes » (fiche en fenêtre) ou « lignes » (accordéons dans la page)
+var VARIANTE = 'lignes';
+var zone = document.getElementById('laureats');
+if (VARIANTE === 'lignes') {
+  zone.className = 'lignes';
+  zone.innerHTML = ouvrages.map(function (o) {
+    return '<article class=&quot;ligne&quot;><h4 class=&quot;titre-ouvrage&quot;>' + o.titre + '</h4><div class=&quot;colonnes&quot;>' +
+      '<div class=&quot;col-titre&quot;><div class=&quot;visuel couverture&quot;>Couverture</div></div>' +
+      '<div class=&quot;col-contenu&quot;><div class=&quot;signataires&quot;>' +
+      personnes(o.auteurs, '<div><p class=&quot;nom&quot;>Prénom Nom</p><p>Titres et fonctions</p></div>') + '</div>' +
+      '<div class=&quot;accordeons&quot;>' +
+      '<details class=&quot;bloc&quot;><summary>Parcours ' + PLUS + '</summary><div class=&quot;depli&quot;>' +
+      personnes(o.auteurs, '<div class=&quot;qr&quot;><p class=&quot;question&quot;>Prénom Nom</p><p>' + LOREM + '</p></div>') + '</div></details>' +
+      '<details class=&quot;bloc&quot;><summary>Résumé de l\'ouvrage ' + PLUS + '</summary><div class=&quot;depli&quot;><p>' + LOREM + '</p></div></details>' +
+      '<details class=&quot;bloc&quot;><summary>Interview ' + PLUS + '</summary><div class=&quot;depli&quot;>' +
+      personnes(2, '<div class=&quot;qr&quot;><p class=&quot;question&quot;>Question</p><p>' + LOREM + '</p></div>') + '</div></details>' +
+      '</div></div></div></article>';
+  }).join('');
+} else zone.innerHTML = ouvrages.map(function (o, i) {
+  return '<button type=&quot;button&quot; class=&quot;carte&quot; data-ouvrage=&quot;' + i + '&quot;><div class=&quot;visuel&quot;>Couverture</div>' +
+    '<p class=&quot;titre&quot;>' + o.titre + '</p>' +
+    personnes(o.auteurs, '<div class=&quot;personne&quot;><p class=&quot;nom&quot;>Prénom Nom</p><p class=&quot;fonction&quot;>Titres et fonctions</p></div>') +
+    '<div class=&quot;ouvrir&quot;><span class=&quot;pastille&quot;>' + PLUS + '</span></div></button>';
+}).join('');
+var fiche = document.getElementById('fiche'), declencheur = null;
+function ouvrirFiche(i, source) {
+  var o = ouvrages[i];
+  document.getElementById('fiche-titre').textContent = o.titre;
+  document.getElementById('fiche-auteurs').innerHTML = personnes(o.auteurs,
+    '<div class=&quot;auteur&quot;><p class=&quot;nom&quot;>Prénom Nom</p><p>Titres et fonctions</p><p class=&quot;parcours&quot;>' + LOREM + '</p></div>');
+  fiche.querySelectorAll('details').forEach(function (d) { d.open = false; });
+  fiche.classList.add('ouverte'); fiche.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  declencheur = source; fiche.querySelector('.fermer').focus();
+}
+function fermerFiche() {
+  fiche.classList.remove('ouverte'); document.body.style.overflow = '';
+  if (declencheur) declencheur.focus();
+}
+zone.addEventListener('click', function (e) {
+  var c = e.target.closest('button.carte'); if (c) ouvrirFiche(Number(c.dataset.ouvrage), c);
+});
+fiche.addEventListener('click', function (e) { if (e.target === fiche || e.target.closest('.fermer')) fermerFiche(); });
+
+// Archive des lauréats 2019-2025 : filtre par année et pagination selon le format
 var cartes = [];
-for (var an = 2026; an >= 2019; an--) { cartes.push(an); cartes.push(an); }
+for (var an = 2025; an >= 2019; an--) { cartes.push(an); cartes.push(an); }
 var filtre = 'toutes', pageCourante = 0;
 var grille = document.getElementById('grille'), prec = document.getElementById('prec'), suiv = document.getElementById('suiv');
 function parPage() { return window.innerWidth <= 750 ? 4 : window.innerWidth <= 1000 ? 6 : 8; }
@@ -582,7 +625,7 @@ function rendre() {
   if (pageCourante > pages - 1) pageCourante = pages - 1;
   grille.innerHTML = liste.slice(pageCourante * n, pageCourante * n + n).map(function (a) {
     return '<article class=&quot;carte&quot;><div class=&quot;visuel&quot;>Couverture</div><p class=&quot;annee&quot;>' + a + '</p>' +
-      '<p class=&quot;titre&quot;>Titre de l\'ouvrage</p><p class=&quot;nom&quot;>Prénom Nom</p><p class=&quot;fonction&quot;>Titres et fonctions</p></article>';
+      '<p class=&quot;nom&quot;>Prénom Nom</p><p class=&quot;fonction&quot;>Titres et fonctions</p></article>';
   }).join('');
   prec.disabled = pageCourante === 0;
   suiv.disabled = pageCourante >= pages - 1;
@@ -595,15 +638,12 @@ window.addEventListener('resize', function () { if (parPage() !== dernier) { der
 // Déroulant des années
 var dd = document.getElementById('filtre'), ddBtn = dd.querySelector('button'), ddListe = dd.querySelector('.liste');
 var options = [['toutes', 'Toutes les années']];
-for (var y = 2026; y >= 2019; y--) options.push([String(y), String(y)]);
+for (var y = 2025; y >= 2019; y--) options.push([String(y), String(y)]);
 ddListe.innerHTML = options.map(function (o) {
   return '<li role=&quot;option&quot; data-valeur=&quot;' + o[0] + '&quot; aria-selected=&quot;' + (o[0] === 'toutes') + '&quot;>' + o[1] + '</li>';
 }).join('');
 function fermer() { dd.classList.remove('ouvert'); ddBtn.setAttribute('aria-expanded', false); }
-ddBtn.addEventListener('click', function () {
-  var o = dd.classList.toggle('ouvert');
-  ddBtn.setAttribute('aria-expanded', o);
-});
+ddBtn.addEventListener('click', function () { ddBtn.setAttribute('aria-expanded', dd.classList.toggle('ouvert')); });
 ddListe.addEventListener('click', function (e) {
   var li = e.target.closest('li'); if (!li) return;
   filtre = li.dataset.valeur; pageCourante = 0;
@@ -612,7 +652,7 @@ ddListe.addEventListener('click', function (e) {
   fermer(); rendre();
 });
 document.addEventListener('click', function (e) { if (!dd.contains(e.target)) fermer(); });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermer(); if (fiche.classList.contains('ouverte')) fermerFiche(); } });
 
 rendre();
 </script>
@@ -620,10 +660,11 @@ rendre();
 </html>
 " title="Page Prix du Livre"></iframe></div></div>
 <script>
-var scene = document.querySelector('.scene'), cadre = document.querySelector('.cadre');
-var boutons = document.querySelectorAll('.barre button'), mesure = document.querySelector('.mesure');
+var scene = document.querySelector('.scene'), cadre = document.querySelector('.cadre'), page = cadre.querySelector('iframe');
+var boutons = document.querySelectorAll('[data-largeur]'), etats = document.querySelectorAll('[data-etat]'), mesure = document.querySelector('.mesure');
 // format de départ : celui qui correspond à l'écran du visiteur
 var largeur = window.innerWidth <= 750 ? 375 : window.innerWidth <= 1000 ? 768 : 1440;
+var etat = 'avant';
 function ajuster() {
   var dispo = scene.clientWidth, haut = scene.clientHeight;
   var marge = dispo > largeur + 48 ? 24 : 0;                 // un peu d'air quand le format est plus étroit que la fenêtre
@@ -635,9 +676,16 @@ function ajuster() {
   boutons.forEach(function (b) { b.setAttribute('aria-pressed', Number(b.dataset.largeur) === largeur); });
   mesure.textContent = largeur + ' px' + (echelle < 1 ? ' à ' + Math.round(echelle * 100) + ' %' : '');
 }
+// état de la page : avant la Rencontre, vidéos et galerie sont masquées
+function appliquerEtat() {
+  try { page.contentDocument.documentElement.classList.toggle('apres', etat === 'apres'); } catch (e) {}
+  etats.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.etat === etat); });
+}
 boutons.forEach(function (b) { b.addEventListener('click', function () { largeur = Number(b.dataset.largeur); ajuster(); }); });
+etats.forEach(function (b) { b.addEventListener('click', function () { etat = b.dataset.etat; appliquerEtat(); }); });
+page.addEventListener('load', appliquerEtat);
 window.addEventListener('resize', ajuster);
-ajuster();
+ajuster(); appliquerEtat();
 </script>
 </body>
 </html>
