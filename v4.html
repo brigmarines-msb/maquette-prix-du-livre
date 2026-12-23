@@ -598,9 +598,9 @@ var zone = document.getElementById('laureats');
 if (VARIANTE === 'lignes') {
   zone.className = 'lignes';
   zone.innerHTML = ouvrages.map(function (o) {
-    return '<article class=&quot;ligne&quot;><h4 class=&quot;titre-ouvrage&quot;>' + o.titre + '</h4><div class=&quot;colonnes&quot;>' +
+    return '<article class=&quot;ligne&quot;><div class=&quot;colonnes&quot;>' +
       '<div class=&quot;col-titre&quot;>' + couverture(o, 'couverture') + '</div>' +
-      '<div class=&quot;col-contenu&quot;><div class=&quot;signataires&quot;>' +
+      '<div class=&quot;col-contenu&quot;><div class=&quot;signataires&quot;><h4 class=&quot;titre-ouvrage&quot;>' + o.titre + '</h4>' +
       personnes(o.auteurs, '<div><p class=&quot;nom&quot;>{nom}</p><p>Titres et fonctions</p></div>') + '</div>' +
       '<div class=&quot;accordeons&quot;>' +
       '<details class=&quot;bloc&quot;><summary>Parcours ' + PLUS + '</summary><div class=&quot;depli&quot;>' +
