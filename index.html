@@ -44,7 +44,7 @@ body{background:#E9E9EC;font:400 14px/20px Roboto, sans-serif;color:#1A3167;disp
 <meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;>
 <title>Planète Social : page Prix du Livre (maquette)</title>
 <link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
-<link href=&quot;https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,700;1,900&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
 <style>
 /* Couleurs et mesures reprises de la maquette Figma (variables « Couleurs ») */
 :root{
@@ -131,18 +131,28 @@ button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
 .lignes{display:flex;flex-direction:column;color:var(--noir)}
 .ligne{display:flex;flex-direction:column;gap:24px;padding:40px 0;border-top:1px solid var(--bleu)}
 .ligne:last-child{padding-bottom:0}
-.ligne h4.titre-ouvrage{font:var(--intertitre)}
+.ligne h4.titre-ouvrage{font:var(--intertitre);font-style:italic}
+#fiche-titre{font-style:italic}
 .ligne .colonnes{gap:24px}
 .ligne .col-titre{flex:0 0 306px}
 .ligne .couverture{width:200px}
 .ligne .col-contenu{gap:32px}
-.ligne .signataires{display:flex;flex-direction:column;gap:12px}
+.ligne .signataires{display:flex;flex-direction:column;gap:4px}
+.ligne .signataires h4.titre-ouvrage{margin-bottom:8px}
 .ligne .signataires .nom{font:var(--corps-gras)}
 .ligne .accordeons{display:flex;flex-direction:column;gap:24px}
 
 /* Contenus publiés après la Rencontre : masqués tant que la page est dans l'état « avant » */
 .apres-seulement{display:none}
 .apres .apres-seulement{display:block}
+.apres .avant-seulement{display:none}
+.dossier .visuel{aspect-ratio:3/2}
+/* Page dédiée à une Rencontre : seuls restent l'en-tête, le bloc de la Rencontre et le pied de page */
+html.dossier .bandeau, html.dossier .presentation, html.dossier .editions, html.dossier .archive{display:none}
+html.dossier.apres .bloc-laureats{display:flex}
+.retour{display:none;align-self:flex-start;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font:500 16px/20px Roboto,sans-serif;color:var(--bleu)}
+.retour svg{width:16px;height:16px}
+html.dossier .retour{display:inline-flex}
 
 /* Bandeau vidéo : bleu */
 .bandeau-video{background:var(--bleu);color:var(--blanc)}
@@ -190,7 +200,7 @@ button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
 .col-titre{flex:0 0 330px;position:sticky;top:32px}
 .couverture{width:306px;aspect-ratio:2/3}
 img.couverture{display:block;height:auto;aspect-ratio:auto}
-img.image-carte{display:block;width:100%;height:auto;margin-bottom:12px}
+img.image-carte{display:block;width:100%;aspect-ratio:272/411;object-fit:contain;object-position:center bottom;margin-bottom:12px}
 .col-contenu{flex:1;min-width:0;display:flex;flex-direction:column;gap:40px}
 .bloc{border-top:2px solid var(--bleu);padding-top:16px}
 .bloc h4, .bloc summary{font:var(--intertitre);color:var(--bleu)}
@@ -409,19 +419,14 @@ details.bloc summary::-webkit-details-marker{display:none}
     </div>
   </section>
 
-  <div class=&quot;editions&quot;>
-    <div class=&quot;contenu&quot; role=&quot;tablist&quot; aria-label=&quot;Choix de l'édition&quot;>
-      <button class=&quot;onglet&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;>2026</button>
-    </div>
-  </div>
-
   <section class=&quot;section rencontre&quot;>
     <div class=&quot;contenu&quot;>
+      <button type=&quot;button&quot; class=&quot;retour&quot; id=&quot;retour&quot;><svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;><path d=&quot;M7 3 2 8l5 5M2 8h12&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/></svg>Prix du Livre</button>
       <div class=&quot;texte&quot;>
         <h2>Rencontre Prix du Livre 2026</h2>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
       </div>
-      <div class=&quot;bloc-laureats&quot;>
+      <div class=&quot;bloc-laureats avant-seulement&quot;>
         <h3 class=&quot;sous-titre grand&quot;>Lauréats 2026</h3>
         <div class=&quot;grille&quot; id=&quot;laureats&quot;></div>
       </div>
@@ -471,6 +476,18 @@ details.bloc summary::-webkit-details-marker{display:none}
       <div class=&quot;fleches&quot;>
         <button type=&quot;button&quot; class=&quot;pastille&quot; id=&quot;prec&quot; aria-label=&quot;Précédent&quot;><svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M15.5 10h-11M9.5 5l-5 5 5 5&quot;/></svg></button>
         <button type=&quot;button&quot; class=&quot;pastille&quot; id=&quot;suiv&quot; aria-label=&quot;Suivant&quot;><svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M4.5 10h11M10.5 5l5 5-5 5&quot;/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class=&quot;section archive rencontres apres-seulement&quot;>
+    <div class=&quot;contenu&quot;>
+      <h2>Archive des Rencontres</h2>
+      <div class=&quot;grille&quot;>
+        <button type=&quot;button&quot; class=&quot;carte dossier&quot; id=&quot;dossier-2026&quot;>
+          <div class=&quot;visuel&quot;>Photo</div>
+          <p class=&quot;annee&quot;>2026</p>
+          <p class=&quot;titre&quot;>Rencontre Prix du Livre 2026</p>
+        </button>
       </div>
     </div>
   </section>
@@ -584,9 +601,9 @@ var zone = document.getElementById('laureats');
 if (VARIANTE === 'lignes') {
   zone.className = 'lignes';
   zone.innerHTML = ouvrages.map(function (o) {
-    return '<article class=&quot;ligne&quot;><h4 class=&quot;titre-ouvrage&quot;>' + o.titre + '</h4><div class=&quot;colonnes&quot;>' +
+    return '<article class=&quot;ligne&quot;><div class=&quot;colonnes&quot;>' +
       '<div class=&quot;col-titre&quot;>' + couverture(o, 'couverture') + '</div>' +
-      '<div class=&quot;col-contenu&quot;><div class=&quot;signataires&quot;>' +
+      '<div class=&quot;col-contenu&quot;><div class=&quot;signataires&quot;><h4 class=&quot;titre-ouvrage&quot;>' + o.titre + '</h4>' +
       personnes(o.auteurs, '<div><p class=&quot;nom&quot;>{nom}</p><p>Titres et fonctions</p></div>') + '</div>' +
       '<div class=&quot;accordeons&quot;>' +
       '<details class=&quot;bloc&quot;><summary>Parcours ' + PLUS + '</summary><div class=&quot;depli&quot;>' +
@@ -623,19 +640,24 @@ zone.addEventListener('click', function (e) {
 });
 fiche.addEventListener('click', function (e) { if (e.target === fiche || e.target.closest('.fermer')) fermerFiche(); });
 
-// Archive des lauréats 2019-2025 : filtre par année et pagination selon le format
-var cartes = [];
-for (var an = 2025; an >= 2019; an--) { cartes.push(an); cartes.push(an); }
+// Archive des lauréats : filtre par année et pagination selon le format.
+// Avant la Rencontre : 2019 à 2025. Après : les ouvrages 2026 rejoignent les vignettes.
+var anciens = [];
+for (var an = 2025; an >= 2019; an--) { anciens.push({ annee: an, auteurs: ['Prénom Nom'] }); anciens.push({ annee: an, auteurs: ['Prénom Nom'] }); }
+var recents = ouvrages.map(function (o) { return { annee: 2026, auteurs: o.auteurs, ouvrage: o }; });
+function apres() { return document.documentElement.classList.contains('apres'); }
 var filtre = 'toutes', pageCourante = 0;
 var grille = document.getElementById('grille'), prec = document.getElementById('prec'), suiv = document.getElementById('suiv');
 function parPage() { return window.innerWidth <= 750 ? 4 : window.innerWidth <= 1000 ? 6 : 8; }
 function rendre() {
-  var liste = cartes.filter(function (a) { return filtre === 'toutes' || String(a) === filtre; });
+  var cartes = apres() ? recents.concat(anciens) : anciens;
+  var liste = cartes.filter(function (c) { return filtre === 'toutes' || String(c.annee) === filtre; });
   var n = parPage(), pages = Math.max(1, Math.ceil(liste.length / n));
   if (pageCourante > pages - 1) pageCourante = pages - 1;
-  grille.innerHTML = liste.slice(pageCourante * n, pageCourante * n + n).map(function (a) {
-    return '<article class=&quot;carte&quot;><div class=&quot;visuel&quot;>Couverture</div><p class=&quot;annee&quot;>' + a + '</p>' +
-      '<p class=&quot;nom&quot;>Prénom Nom</p><p class=&quot;fonction&quot;>Titres et fonctions</p></article>';
+  grille.innerHTML = liste.slice(pageCourante * n, pageCourante * n + n).map(function (c) {
+    return '<article class=&quot;carte&quot;>' + (c.ouvrage ? couverture(c.ouvrage, 'image-carte') : '<div class=&quot;visuel&quot;>Couverture</div>') +
+      '<p class=&quot;annee&quot;>' + c.annee + '</p>' +
+      personnes(c.auteurs, '<div class=&quot;personne&quot;><p class=&quot;nom&quot;>{nom}</p><p class=&quot;fonction&quot;>Titres et fonctions</p></div>') + '</article>';
   }).join('');
   prec.disabled = pageCourante === 0;
   suiv.disabled = pageCourante >= pages - 1;
@@ -647,11 +669,22 @@ window.addEventListener('resize', function () { if (parPage() !== dernier) { der
 
 // Déroulant des années
 var dd = document.getElementById('filtre'), ddBtn = dd.querySelector('button'), ddListe = dd.querySelector('.liste');
-var options = [['toutes', 'Toutes les années']];
-for (var y = 2025; y >= 2019; y--) options.push([String(y), String(y)]);
-ddListe.innerHTML = options.map(function (o) {
-  return '<li role=&quot;option&quot; data-valeur=&quot;' + o[0] + '&quot; aria-selected=&quot;' + (o[0] === 'toutes') + '&quot;>' + o[1] + '</li>';
-}).join('');
+function remplirAnnees() {
+  var options = [['toutes', 'Toutes les années']];
+  for (var y = apres() ? 2026 : 2025; y >= 2019; y--) options.push([String(y), String(y)]);
+  if (filtre === '2026' &amp;&amp; !apres()) { filtre = 'toutes'; dd.querySelector('.libelle').textContent = 'Toutes les années'; }
+  ddListe.innerHTML = options.map(function (o) {
+    return '<li role=&quot;option&quot; data-valeur=&quot;' + o[0] + '&quot; aria-selected=&quot;' + (o[0] === filtre) + '&quot;>' + o[1] + '</li>';
+  }).join('');
+}
+remplirAnnees();
+// l'état avant/après est posé par la visionneuse sur la racine : on suit ses changements
+new MutationObserver(function () { if (!apres() &amp;&amp; document.documentElement.classList.contains('dossier')) vueDossier(false); pageCourante = 0; remplirAnnees(); rendre(); })
+  .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+// un dossier de l'archive des Rencontres ouvre la page dédiée à cette Rencontre
+function vueDossier(ouverte) { document.documentElement.classList.toggle('dossier', ouverte); window.scrollTo(0, 0); }
+document.getElementById('dossier-2026').addEventListener('click', function () { vueDossier(true); });
+document.getElementById('retour').addEventListener('click', function () { vueDossier(false); });
 function fermer() { dd.classList.remove('ouvert'); ddBtn.setAttribute('aria-expanded', false); }
 ddBtn.addEventListener('click', function () { ddBtn.setAttribute('aria-expanded', dd.classList.toggle('ouvert')); });
 ddListe.addEventListener('click', function (e) {
