@@ -82,7 +82,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .carte .nom{font:500 16px/22px Roboto, sans-serif}
 .carte .fonction{font:300 14px/20px Roboto, sans-serif}
 .carte .personne + .personne{margin-top:8px}
-button.carte{width:100%;cursor:pointer;transition:box-shadow .15s}
+button.carte{width:100%;cursor:pointer}
+.carte{transition:transform .25s ease,box-shadow .15s}
+@media (hover:hover){.carte:hover{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.carte{transition:none}.carte:hover{transform:none}}
 button.carte:hover{box-shadow:0 0 0 1px var(--bleu);border-color:var(--bleu)}
 .carte .ouvrir{margin-top:auto;padding-top:8px;display:flex;justify-content:flex-end}
 .pastille{width:40px;height:40px;border:1px solid var(--bleu);border-radius:50%;color:var(--bleu);display:flex;align-items:center;justify-content:center}
